@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>UI Motion Playground · Himanshu Kumar</title>
+  <style>
+    @font-face {
+      font-family: m;
+      src: url(sans.woff2);
+    }
+    @font-face {
+      font-family: t;
+      src: url(mono.woff2);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 3vw 5vw;
+      max-width: 1340px;
+      background: #faf7ee;
+      color: #153832;
+      font:
+        16px m,
+        sans-serif;
+    }
+    header,
+    footer,
+    label,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header,
+    footer,
+    small,
+    output {
+      font:
+        13px t,
+        monospace;
+    }
+    header,
+    footer {
+      padding: 16px 0;
+      border-bottom: 1px solid #17382f33;
+    }
+    a {
+      color: inherit;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 86px);
+      letter-spacing: -0.075em;
+      line-height: 1;
+      margin: 4vh 0;
+    }
+    i {
+      color: #e75425;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #15383224;
+    }
+    section {
+      background: #103c33;
+      color: #fbf3df;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(20px, 3vw, 42px);
+      background-image: radial-gradient(#ffffff19 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    article {
+      padding: clamp(20px, 3vw, 42px);
+    }
+    h2 {
+      letter-spacing: -0.04em;
+      margin: 0 0 18px;
+    }
+    button {
+      border: 0;
+      cursor: pointer;
+      border-radius: 10px;
+      font: bold 15px m;
+      color: inherit;
+      background: #ebefe9;
+      padding: 13px;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    button[aria-pressed='true'],
+    #download {
+      background: #133a32;
+      color: white;
+    }
+    #play {
+      background: #ff8550;
+      color: #182d25;
+      box-shadow:
+        0 6px #b34b25,
+        0 18px 36px #071f1977;
+      padding: 20px 34px;
+      border-radius: 16px;
+      font-size: 21px;
+      letter-spacing: -0.04em;
+    }
+    .stage {
+      display: grid;
+      place-items: center;
+      flex: 1;
+      min-height: 182px;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    label {
+      font-weight: 700;
+      margin-top: 26px;
+    }
+    input {
+      accent-color: #cf4919;
+    }
+    input[type='range'] {
+      width: 100%;
+      margin: 14px 0;
+    }
+    input[type='checkbox'] {
+      width: 22px;
+      height: 22px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    footer {
+      flex-wrap: wrap;
+      border: 0;
+    }
+    .bar button {
+      flex: 1;
+      padding: 12px 5px;
+    }
+    #status {
+      min-height: 22px;
+      margin: 8px 0 0;
+    }
+    small {
+      color: #c0ddcc;
+    }
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .stage {
+        min-height: 144px;
+      }
+      header,
+      small {
+        font-size: 11px;
+      }
+      label {
+        margin-top: 16px;
+      }
+    }
+  </style>
+  <header>
+    <strong>HK / THE BUILD ROOM</strong
+    ><a href="https://github.com/codewithimanshu">@codewithimanshu</a>
+  </header>
+  <h1>UI Motion Playground<i>.</i></h1>
+  <main>
+    <section>
+      <div class="bar">
+        <small>01 / CHECKOUT</small><small id="time"></small>
+      </div>
+      <div class="stage"><button id="play">Checkout &nbsp; →</button></div>
+      <svg viewBox="0 0 540 118" role="img" aria-label="Button scale over time">
+        <path stroke="#ffffff55" stroke-dasharray="4 5" d="M0 52H540" />
+        <polyline id="curve" fill="none" stroke="#ff9863" stroke-width="3" />
+        <circle id="dot" r="6" fill="#fff3d4" />
+      </svg>
+      <div class="bar">
+        <small>PRESS</small><small>RESTING SCALE · 1×</small>
+      </div>
+    </section>
+    <article>
+      <h2>Spring settings</h2>
+      <div class="bar" id="presets">
+        <button>Soft</button><button>Snappy</button><button>Bouncy</button>
+      </div>
+      <label for="stiffness">Stiffness <output id="k"></output></label
+      ><input id="stiffness" type="range" min="80" max="600" step="10" />
+      <label for="damping">Damping <output id="d"></output></label
+      ><input id="damping" type="range" min="6" max="42" />
+      <label>Reduce motion<input type="checkbox" id="reduce" /></label>
+      <p>
+        Press Checkout to replay. Raise stiffness for a faster return. Lower
+        damping for more bounce.
+      </p>
+      <div class="bar">
+        <button id="copy">Copy HTML</button
+        ><button id="download">Download</button>
+      </div>
+      <p role="status" id="status"></p>
+    </article>
+  </main>
+  <footer>
+    Himanshu Kumar
+    <a href="https://codewithimanshu.github.io/codewithimanshu/"
+      >Explore the 3D room ↗</a
+    >
+  </footer>
+  <script src="motion.js"></script>
+  <script src="editor.js"></script>
+</html>
